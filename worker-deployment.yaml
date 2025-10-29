@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-deploy
+  labels:
+    app: voting-app
+    name: worker-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: voting-app
+      name: worker
+  template:
+    metadata:
+      labels:
+        app: voting-app
+        name: worker 
+    spec:
+      containers:
+      - name: worker-app
+        image: kodekloud/examplevotingapp_worker:v1
+  
